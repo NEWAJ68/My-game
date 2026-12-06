@@ -24,9 +24,9 @@ private val Context.gamePreferencesDataStore: DataStore<Preferences> by preferen
 data class StoredGameData(
     val animalScores: ScoreBoard = ScoreBoard(),
     val classicScores: ScoreBoard = ScoreBoard(),
+    val familyScores: ScoreBoard = ScoreBoard(),
     val symbolStyle: SymbolStyle = SymbolStyle.ANIMALS,
-    val soundEnabled: Boolean = true,
-    val musicEnabled: Boolean = true
+    val soundEnabled: Boolean = true
 )
 
 class GamePreferencesRepository(private val context: Context) {
@@ -38,9 +38,11 @@ class GamePreferencesRepository(private val context: Context) {
         val CLASSIC_X_WINS = intPreferencesKey("classic_x_wins")
         val CLASSIC_O_WINS = intPreferencesKey("classic_o_wins")
         val CLASSIC_DRAWS = intPreferencesKey("classic_draws")
+        val SUNU_WINS = intPreferencesKey("sunu_wins")
+        val PAPA_WINS = intPreferencesKey("papa_wins")
+        val FAMILY_DRAWS = intPreferencesKey("family_draws")
         val SYMBOL_STYLE = stringPreferencesKey("symbol_style")
         val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
-        val MUSIC_ENABLED = booleanPreferencesKey("music_enabled")
     }
 
     val storedDataFlow: Flow<StoredGameData> = context.gamePreferencesDataStore.data
@@ -67,9 +69,13 @@ class GamePreferencesRepository(private val context: Context) {
                     pandaWins = prefs[Keys.CLASSIC_O_WINS] ?: 0,
                     draws = prefs[Keys.CLASSIC_DRAWS] ?: 0
                 ),
+                familyScores = ScoreBoard(
+                    lionWins = prefs[Keys.SUNU_WINS] ?: 0,
+                    pandaWins = prefs[Keys.PAPA_WINS] ?: 0,
+                    draws = prefs[Keys.FAMILY_DRAWS] ?: 0
+                ),
                 symbolStyle = savedStyle,
-                soundEnabled = prefs[Keys.SOUND_ENABLED] ?: true,
-                musicEnabled = prefs[Keys.MUSIC_ENABLED] ?: true
+                soundEnabled = prefs[Keys.SOUND_ENABLED] ?: true
             )
         }
 
@@ -90,6 +96,10 @@ class GamePreferencesRepository(private val context: Context) {
                     PlayerCharacter.LION -> prefs[Keys.CLASSIC_X_WINS] = (prefs[Keys.CLASSIC_X_WINS] ?: 0) + 1
                     PlayerCharacter.PANDA -> prefs[Keys.CLASSIC_O_WINS] = (prefs[Keys.CLASSIC_O_WINS] ?: 0) + 1
                 }
+                SymbolStyle.SUNU_PAPA -> when (winner) {
+                    PlayerCharacter.LION -> prefs[Keys.SUNU_WINS] = (prefs[Keys.SUNU_WINS] ?: 0) + 1
+                    PlayerCharacter.PANDA -> prefs[Keys.PAPA_WINS] = (prefs[Keys.PAPA_WINS] ?: 0) + 1
+                }
             }
         }
     }
@@ -99,6 +109,7 @@ class GamePreferencesRepository(private val context: Context) {
             when (style) {
                 SymbolStyle.ANIMALS -> prefs[Keys.DRAWS] = (prefs[Keys.DRAWS] ?: 0) + 1
                 SymbolStyle.CLASSIC_XO -> prefs[Keys.CLASSIC_DRAWS] = (prefs[Keys.CLASSIC_DRAWS] ?: 0) + 1
+                SymbolStyle.SUNU_PAPA -> prefs[Keys.FAMILY_DRAWS] = (prefs[Keys.FAMILY_DRAWS] ?: 0) + 1
             }
         }
     }
@@ -116,6 +127,11 @@ class GamePreferencesRepository(private val context: Context) {
                     prefs[Keys.CLASSIC_O_WINS] = 0
                     prefs[Keys.CLASSIC_DRAWS] = 0
                 }
+                SymbolStyle.SUNU_PAPA -> {
+                    prefs[Keys.SUNU_WINS] = 0
+                    prefs[Keys.PAPA_WINS] = 0
+                    prefs[Keys.FAMILY_DRAWS] = 0
+                }
             }
         }
     }
@@ -123,12 +139,6 @@ class GamePreferencesRepository(private val context: Context) {
     suspend fun setSoundEnabled(enabled: Boolean) {
         context.gamePreferencesDataStore.edit { prefs ->
             prefs[Keys.SOUND_ENABLED] = enabled
-        }
-    }
-
-    suspend fun setMusicEnabled(enabled: Boolean) {
-        context.gamePreferencesDataStore.edit { prefs ->
-            prefs[Keys.MUSIC_ENABLED] = enabled
         }
     }
 }

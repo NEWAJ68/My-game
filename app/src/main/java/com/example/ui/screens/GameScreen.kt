@@ -293,10 +293,10 @@ fun GameScreen(
                 },
                 text = {
                     Text(
-                        text = if (uiState.symbolStyle == SymbolStyle.ANIMALS) {
-                            stringResource(R.string.reset_dialog_message)
-                        } else {
-                            stringResource(R.string.reset_dialog_xo_message)
+                        text = when (uiState.symbolStyle) {
+                            SymbolStyle.ANIMALS -> stringResource(R.string.reset_dialog_message)
+                            SymbolStyle.CLASSIC_XO -> stringResource(R.string.reset_dialog_xo_message)
+                            SymbolStyle.SUNU_PAPA -> stringResource(R.string.reset_dialog_family_message)
                         },
                         style = MaterialTheme.typography.bodyLarge,
                         color = MutedPlumInk
@@ -374,15 +374,15 @@ private fun ScoreboardPanel(
     gameMode: GameMode,
     humanPlayer: PlayerCharacter
 ) {
-    val defaultP1 = if (symbolStyle == SymbolStyle.ANIMALS) {
-        stringResource(R.string.home_lion_score_label)
-    } else {
-        stringResource(R.string.classic_x_label)
+    val defaultP1 = when (symbolStyle) {
+        SymbolStyle.ANIMALS -> stringResource(R.string.home_lion_score_label)
+        SymbolStyle.CLASSIC_XO -> stringResource(R.string.classic_x_label)
+        SymbolStyle.SUNU_PAPA -> stringResource(R.string.family_sunu_label)
     }
-    val defaultP2 = if (symbolStyle == SymbolStyle.ANIMALS) {
-        stringResource(R.string.home_panda_score_label)
-    } else {
-        stringResource(R.string.classic_o_label)
+    val defaultP2 = when (symbolStyle) {
+        SymbolStyle.ANIMALS -> stringResource(R.string.home_panda_score_label)
+        SymbolStyle.CLASSIC_XO -> stringResource(R.string.classic_o_label)
+        SymbolStyle.SUNU_PAPA -> stringResource(R.string.family_papa_label)
     }
 
     val lionSub = if (gameMode == GameMode.VS_COMPUTER) {
@@ -542,6 +542,10 @@ private fun TurnStatusPill(
                 PlayerCharacter.LION -> stringResource(R.string.status_x_wins)
                 PlayerCharacter.PANDA -> stringResource(R.string.status_o_wins)
             }
+            SymbolStyle.SUNU_PAPA -> when (result.winner) {
+                PlayerCharacter.LION -> stringResource(R.string.status_sunu_wins)
+                PlayerCharacter.PANDA -> stringResource(R.string.status_papa_wins)
+            }
         }
         GameResult.Draw -> stringResource(R.string.status_draw)
         GameResult.InProgress -> {
@@ -557,6 +561,11 @@ private fun TurnStatusPill(
                     } else {
                         stringResource(R.string.classic_o_label)
                     }
+                    SymbolStyle.SUNU_PAPA -> if (currentTurn == PlayerCharacter.LION) {
+                        stringResource(R.string.family_sunu_label)
+                    } else {
+                        stringResource(R.string.family_papa_label)
+                    }
                 }
                 "$activeName ${stringResource(R.string.turn_computer_thinking)}"
             } else {
@@ -568,6 +577,10 @@ private fun TurnStatusPill(
                     SymbolStyle.CLASSIC_XO -> when (currentTurn) {
                         PlayerCharacter.LION -> stringResource(R.string.turn_x)
                         PlayerCharacter.PANDA -> stringResource(R.string.turn_o)
+                    }
+                    SymbolStyle.SUNU_PAPA -> when (currentTurn) {
+                        PlayerCharacter.LION -> stringResource(R.string.turn_sunu)
+                        PlayerCharacter.PANDA -> stringResource(R.string.turn_papa)
                     }
                 }
             }
@@ -781,11 +794,19 @@ private fun GameBoardCell(
     val cellDescription = when (occupant) {
         null -> stringResource(R.string.cd_cell_empty, tileNumber)
         PlayerCharacter.LION -> stringResource(
-            if (symbolStyle == SymbolStyle.ANIMALS) R.string.cd_cell_lion else R.string.cd_cell_x,
+            when (symbolStyle) {
+                SymbolStyle.ANIMALS -> R.string.cd_cell_lion
+                SymbolStyle.CLASSIC_XO -> R.string.cd_cell_x
+                SymbolStyle.SUNU_PAPA -> R.string.cd_cell_sunu
+            },
             tileNumber
         )
         PlayerCharacter.PANDA -> stringResource(
-            if (symbolStyle == SymbolStyle.ANIMALS) R.string.cd_cell_panda else R.string.cd_cell_o,
+            when (symbolStyle) {
+                SymbolStyle.ANIMALS -> R.string.cd_cell_panda
+                SymbolStyle.CLASSIC_XO -> R.string.cd_cell_o
+                SymbolStyle.SUNU_PAPA -> R.string.cd_cell_papa
+            },
             tileNumber
         )
     }
@@ -838,26 +859,43 @@ private fun GameBoardCell(
                     .rotate(wobbleRotation.value),
                 contentAlignment = Alignment.Center
             ) {
-                if (symbolStyle == SymbolStyle.ANIMALS) {
-                    val drawableRes = when (occupant) {
-                        PlayerCharacter.LION -> R.drawable.img_lion_avatar_1796555772701
-                        PlayerCharacter.PANDA -> R.drawable.img_panda_avatar_1796555773940
+                when (symbolStyle) {
+                    SymbolStyle.ANIMALS -> {
+                        val drawableRes = when (occupant) {
+                            PlayerCharacter.LION -> R.drawable.img_lion_avatar_1796555772701
+                            PlayerCharacter.PANDA -> R.drawable.img_panda_avatar_1796555773940
+                        }
+                        Image(
+                            painter = painterResource(id = drawableRes),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(RoundedCornerShape(16.dp))
+                        )
                     }
-                    Image(
-                        painter = painterResource(id = drawableRes),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .clip(RoundedCornerShape(16.dp))
-                    )
-                } else {
-                    ClassicSymbolGraphic(
-                        character = occupant,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(4.dp)
-                    )
+                    SymbolStyle.CLASSIC_XO -> {
+                        ClassicSymbolGraphic(
+                            character = occupant,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(4.dp)
+                        )
+                    }
+                    SymbolStyle.SUNU_PAPA -> {
+                        val drawableRes = when (occupant) {
+                            PlayerCharacter.LION -> R.drawable.img_face_sunu
+                            PlayerCharacter.PANDA -> R.drawable.img_face_papa
+                        }
+                        Image(
+                            painter = painterResource(id = drawableRes),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .clip(RoundedCornerShape(16.dp))
+                        )
+                    }
                 }
             }
         }

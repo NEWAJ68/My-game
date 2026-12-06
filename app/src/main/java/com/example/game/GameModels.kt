@@ -23,7 +23,8 @@ enum class AiDifficulty {
 
 enum class SymbolStyle {
     ANIMALS,
-    CLASSIC_XO
+    CLASSIC_XO,
+    SUNU_PAPA
 }
 
 enum class AppScreen {
@@ -63,6 +64,7 @@ data class GameUiState(
     val showResetScoreDialog: Boolean = false,
     val animalScores: ScoreBoard = ScoreBoard(),
     val classicScores: ScoreBoard = ScoreBoard(),
+    val familyScores: ScoreBoard = ScoreBoard(),
     val soundEnabled: Boolean = true,
     val musicEnabled: Boolean = true,
     val lastMovedIndex: Int? = null,
@@ -72,6 +74,7 @@ data class GameUiState(
         get() = when (symbolStyle) {
             SymbolStyle.ANIMALS -> animalScores
             SymbolStyle.CLASSIC_XO -> classicScores
+            SymbolStyle.SUNU_PAPA -> familyScores
         }
 
     val computerPlayer: PlayerCharacter

@@ -589,39 +589,77 @@ fun PlayerTokenSticker(
     borderWidth: Dp = 3.dp,
     highlightBorder: Boolean = false
 ) {
-    if (symbolStyle == SymbolStyle.ANIMALS) {
-        CharacterAvatarSticker(
-            character = character,
-            size = size,
-            modifier = modifier,
-            borderWidth = borderWidth,
-            highlightBorder = highlightBorder
-        )
-    } else {
-        val bgColor = when (character) {
-            PlayerCharacter.LION -> LionSoftBg
-            PlayerCharacter.PANDA -> PandaSoftBg
-        }
-        val borderColor = when {
-            highlightBorder -> GoldStar
-            character == PlayerCharacter.LION -> BerryPink
-            else -> PandaBorder
-        }
-        Box(
-            modifier = modifier
-                .size(size)
-                .shadow(elevation = if (highlightBorder) 8.dp else 4.dp, shape = CircleShape)
-                .clip(CircleShape)
-                .background(bgColor)
-                .border(width = borderWidth, color = borderColor, shape = CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            ClassicSymbolGraphic(
+    when (symbolStyle) {
+        SymbolStyle.ANIMALS -> {
+            CharacterAvatarSticker(
                 character = character,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(size * 0.14f)
+                size = size,
+                modifier = modifier,
+                borderWidth = borderWidth,
+                highlightBorder = highlightBorder
             )
+        }
+        SymbolStyle.CLASSIC_XO -> {
+            val bgColor = when (character) {
+                PlayerCharacter.LION -> LionSoftBg
+                PlayerCharacter.PANDA -> PandaSoftBg
+            }
+            val borderColor = when {
+                highlightBorder -> GoldStar
+                character == PlayerCharacter.LION -> BerryPink
+                else -> PandaBorder
+            }
+            Box(
+                modifier = modifier
+                    .size(size)
+                    .shadow(elevation = if (highlightBorder) 8.dp else 4.dp, shape = CircleShape)
+                    .clip(CircleShape)
+                    .background(bgColor)
+                    .border(width = borderWidth, color = borderColor, shape = CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                ClassicSymbolGraphic(
+                    character = character,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(size * 0.14f)
+                )
+            }
+        }
+        SymbolStyle.SUNU_PAPA -> {
+            val drawableRes = when (character) {
+                PlayerCharacter.LION -> R.drawable.img_face_sunu
+                PlayerCharacter.PANDA -> R.drawable.img_face_papa
+            }
+            val borderColor = when {
+                highlightBorder -> GoldStar
+                character == PlayerCharacter.LION -> LionBorder
+                else -> PandaBorder
+            }
+            val cd = stringResource(
+                when (character) {
+                    PlayerCharacter.LION -> R.string.cd_face_sunu
+                    PlayerCharacter.PANDA -> R.string.cd_face_papa
+                }
+            )
+            Box(
+                modifier = modifier
+                    .size(size)
+                    .shadow(elevation = if (highlightBorder) 8.dp else 4.dp, shape = CircleShape)
+                    .clip(CircleShape)
+                    .background(CloudWhite)
+                    .border(width = borderWidth, color = borderColor, shape = CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = drawableRes),
+                    contentDescription = cd,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                )
+            }
         }
     }
 }

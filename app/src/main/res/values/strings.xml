@@ -104,4 +104,21 @@
     <string name="reset_dialog_xo_message">This will set X, O, and Draw scores back to 0.</string>
     <string name="home_classic_hero_desc">Smiling colorful 3D X and O playing under a pastel rainbow</string>
     <string name="style_selected_badge">Selected</string>
+
+    <!-- SUNU & PAPA Family Mode -->
+    <string name="style_family_title">SUNU &amp; PAPA</string>
+    <string name="style_family_sub">Family Special</string>
+    <string name="family_sunu_label">SUNU</string>
+    <string name="family_papa_label">PAPA</string>
+    <string name="setup_player_section">Pick Who You Play As</string>
+    <string name="turn_sunu">SUNU\'s Turn!</string>
+    <string name="turn_papa">PAPA\'s Turn!</string>
+    <string name="status_sunu_wins">SUNU Wins!</string>
+    <string name="status_papa_wins">PAPA Wins!</string>
+    <string name="celebration_draw_family_subtitle">Both SUNU &amp; PAPA played great!</string>
+    <string name="reset_dialog_family_message">This will set SUNU, PAPA, and Draw scores back to 0.</string>
+    <string name="cd_cell_sunu">Tile %1$d with SUNU</string>
+    <string name="cd_cell_papa">Tile %1$d with PAPA</string>
+    <string name="cd_face_sunu">SUNU portrait</string>
+    <string name="cd_face_papa">PAPA portrait</string>
 </resources>

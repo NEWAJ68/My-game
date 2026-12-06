@@ -35,6 +35,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -60,6 +61,7 @@ import com.example.game.ScoreBoard
 import com.example.game.SymbolStyle
 import com.example.ui.components.AudioToggleButtons
 import com.example.ui.components.PlayerTokenSticker
+import com.example.ui.components.RainbowArcGraphic
 import com.example.ui.components.RainbowGameTitle
 import com.example.ui.components.RainbowSkyBackground
 import com.example.ui.components.ToyButton
@@ -72,10 +74,15 @@ import com.example.ui.theme.LionBorder
 import com.example.ui.theme.LionDark
 import com.example.ui.theme.LionSoftBg
 import com.example.ui.theme.MutedPlumInk
+import com.example.ui.theme.PandaBorder
 import com.example.ui.theme.PandaDark
 import com.example.ui.theme.PandaSoftBg
 import com.example.ui.theme.PlayGreen
 import com.example.ui.theme.PlayGreenShadow
+import com.example.ui.theme.RainbowLavender
+import com.example.ui.theme.RainbowPink
+import com.example.ui.theme.RainbowSky
+import com.example.ui.theme.RainbowSun
 import com.example.ui.theme.SkyBlueAction
 
 @Composable
@@ -98,15 +105,15 @@ fun HomeScreen(
         label = "play_pulse"
     )
 
-    val p1Label = if (symbolStyle == SymbolStyle.ANIMALS) {
-        stringResource(R.string.home_lion_score_label)
-    } else {
-        stringResource(R.string.classic_x_label)
+    val p1Label = when (symbolStyle) {
+        SymbolStyle.ANIMALS -> stringResource(R.string.home_lion_score_label)
+        SymbolStyle.CLASSIC_XO -> stringResource(R.string.classic_x_label)
+        SymbolStyle.SUNU_PAPA -> stringResource(R.string.family_sunu_label)
     }
-    val p2Label = if (symbolStyle == SymbolStyle.ANIMALS) {
-        stringResource(R.string.home_panda_score_label)
-    } else {
-        stringResource(R.string.classic_o_label)
+    val p2Label = when (symbolStyle) {
+        SymbolStyle.ANIMALS -> stringResource(R.string.home_panda_score_label)
+        SymbolStyle.CLASSIC_XO -> stringResource(R.string.classic_o_label)
+        SymbolStyle.SUNU_PAPA -> stringResource(R.string.family_papa_label)
     }
 
     RainbowSkyBackground {
@@ -178,6 +185,15 @@ fun HomeScreen(
                     selected = symbolStyle == SymbolStyle.CLASSIC_XO,
                     onClick = { onSelectSymbolStyle(SymbolStyle.CLASSIC_XO) },
                     testTag = "home_style_classic_box"
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Picture Card 3: SUNU & PAPA (Personal Family Edition)
+                FamilyStylePictureCard(
+                    selected = symbolStyle == SymbolStyle.SUNU_PAPA,
+                    onClick = { onSelectSymbolStyle(SymbolStyle.SUNU_PAPA) },
+                    testTag = "home_style_family_box"
                 )
 
                 Spacer(modifier = Modifier.height(14.dp))
@@ -395,6 +411,191 @@ private fun StylePictureCard(
                             color = MutedPlumInk
                         )
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FamilyStylePictureCard(
+    selected: Boolean,
+    onClick: () -> Unit,
+    testTag: String
+) {
+    val scale by animateFloatAsState(
+        targetValue = if (selected) 1.02f else 0.98f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessHigh
+        ),
+        label = "family_picture_scale"
+    )
+
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(28.dp),
+        color = CloudWhite,
+        border = BorderStroke(
+            width = if (selected) 4.5.dp else 3.dp,
+            color = if (selected) PlayGreen else CloudWhite
+        ),
+        shadowElevation = if (selected) 12.dp else 6.dp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .scale(scale)
+            .testTag(testTag)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16f / 9f)
+                .clip(RoundedCornerShape(24.dp))
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(
+                            RainbowPink.copy(alpha = 0.55f),
+                            RainbowSun.copy(alpha = 0.65f),
+                            RainbowSky.copy(alpha = 0.60f),
+                            RainbowLavender.copy(alpha = 0.60f)
+                        )
+                    )
+                )
+        ) {
+            // Rainbow arc decoration in upper sky
+            RainbowArcGraphic(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 8.dp)
+                    .size(width = 160.dp, height = 66.dp)
+            )
+
+            // SUNU & PAPA real portraits side-by-side
+            Row(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(bottom = 26.dp, start = 20.dp, end = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    PlayerTokenSticker(
+                        character = PlayerCharacter.LION,
+                        symbolStyle = SymbolStyle.SUNU_PAPA,
+                        size = 86.dp,
+                        borderWidth = 4.dp,
+                        highlightBorder = selected
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Surface(
+                        shape = CircleShape,
+                        color = LionSoftBg,
+                        border = BorderStroke(1.5.dp, LionBorder)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.family_sunu_label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = LionDark,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+
+                Surface(
+                    shape = CircleShape,
+                    color = CloudWhite.copy(alpha = 0.92f),
+                    shadowElevation = 4.dp
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Favorite,
+                        contentDescription = null,
+                        tint = BerryPink,
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .size(24.dp)
+                    )
+                }
+
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    PlayerTokenSticker(
+                        character = PlayerCharacter.PANDA,
+                        symbolStyle = SymbolStyle.SUNU_PAPA,
+                        size = 86.dp,
+                        borderWidth = 4.dp,
+                        highlightBorder = selected
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Surface(
+                        shape = CircleShape,
+                        color = PandaSoftBg,
+                        border = BorderStroke(1.5.dp, PandaBorder)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.family_papa_label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = PandaDark,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+            }
+
+            // Selected Green Badge at Top-Right
+            if (selected) {
+                Surface(
+                    shape = CircleShape,
+                    color = PlayGreen,
+                    border = BorderStroke(2.dp, CloudWhite),
+                    shadowElevation = 6.dp,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.CheckCircle,
+                            contentDescription = null,
+                            tint = CloudWhite,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.style_selected_badge),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = CloudWhite
+                        )
+                    }
+                }
+            }
+
+            // Floating Style Title Pill at Bottom-Left
+            Surface(
+                shape = CircleShape,
+                color = CloudWhite.copy(alpha = 0.95f),
+                border = BorderStroke(2.dp, BerryPink),
+                shadowElevation = 4.dp,
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(horizontal = 12.dp, vertical = 10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.style_family_title),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = DeepPlumInk
+                    )
+                    Text(
+                        text = "• ${stringResource(R.string.style_family_sub)}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MutedPlumInk
+                    )
                 }
             }
         }

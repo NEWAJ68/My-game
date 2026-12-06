@@ -153,6 +153,10 @@ fun CelebrationOverlay(
                 PlayerCharacter.LION -> stringResource(R.string.status_x_wins)
                 PlayerCharacter.PANDA -> stringResource(R.string.status_o_wins)
             }
+            SymbolStyle.SUNU_PAPA -> when (result.winner) {
+                PlayerCharacter.LION -> stringResource(R.string.status_sunu_wins)
+                PlayerCharacter.PANDA -> stringResource(R.string.status_papa_wins)
+            }
         }
         GameResult.Draw -> stringResource(R.string.status_draw)
         GameResult.InProgress -> ""
@@ -166,10 +170,10 @@ fun CelebrationOverlay(
                 stringResource(R.string.celebration_win_subtitle)
             }
         }
-        GameResult.Draw -> if (symbolStyle == SymbolStyle.ANIMALS) {
-            stringResource(R.string.celebration_draw_subtitle)
-        } else {
-            stringResource(R.string.celebration_draw_xo_subtitle)
+        GameResult.Draw -> when (symbolStyle) {
+            SymbolStyle.ANIMALS -> stringResource(R.string.celebration_draw_subtitle)
+            SymbolStyle.CLASSIC_XO -> stringResource(R.string.celebration_draw_xo_subtitle)
+            SymbolStyle.SUNU_PAPA -> stringResource(R.string.celebration_draw_family_subtitle)
         }
         GameResult.InProgress -> ""
     }

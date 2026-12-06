@@ -37,6 +37,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                     state.copy(
                         animalScores = stored.animalScores,
                         classicScores = stored.classicScores,
+                        familyScores = stored.familyScores,
                         symbolStyle = stored.symbolStyle,
                         soundEnabled = stored.soundEnabled
                     )

@@ -165,23 +165,23 @@ fun PlayerSetupScreen(
 
                 // Section 2: Character / Symbol Selection & Who Starts
                 val charTitle = if (selectedMode == GameMode.VS_COMPUTER) {
-                    if (symbolStyle == SymbolStyle.ANIMALS) {
-                        stringResource(R.string.setup_character_section)
-                    } else {
-                        stringResource(R.string.setup_symbol_section)
+                    when (symbolStyle) {
+                        SymbolStyle.ANIMALS -> stringResource(R.string.setup_character_section)
+                        SymbolStyle.CLASSIC_XO -> stringResource(R.string.setup_symbol_section)
+                        SymbolStyle.SUNU_PAPA -> stringResource(R.string.setup_player_section)
                     }
                 } else {
                     stringResource(R.string.setup_first_turn_section)
                 }
-                val p1Name = if (symbolStyle == SymbolStyle.ANIMALS) {
-                    stringResource(R.string.character_lion)
-                } else {
-                    stringResource(R.string.character_classic_x)
+                val p1Name = when (symbolStyle) {
+                    SymbolStyle.ANIMALS -> stringResource(R.string.character_lion)
+                    SymbolStyle.CLASSIC_XO -> stringResource(R.string.character_classic_x)
+                    SymbolStyle.SUNU_PAPA -> stringResource(R.string.family_sunu_label)
                 }
-                val p2Name = if (symbolStyle == SymbolStyle.ANIMALS) {
-                    stringResource(R.string.character_panda)
-                } else {
-                    stringResource(R.string.character_classic_o)
+                val p2Name = when (symbolStyle) {
+                    SymbolStyle.ANIMALS -> stringResource(R.string.character_panda)
+                    SymbolStyle.CLASSIC_XO -> stringResource(R.string.character_classic_o)
+                    SymbolStyle.SUNU_PAPA -> stringResource(R.string.family_papa_label)
                 }
                 SetupSectionCard(title = charTitle) {
                     Row(
