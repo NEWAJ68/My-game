@@ -1,0 +1,6 @@
+{
+  "name": "Happy Tic Tac Toe",
+  "description": "A colorful, child-friendly Tic Tac Toe game featuring cute Lion and Panda characters, AI difficulty levels, sound effects, background music, and celebratory animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

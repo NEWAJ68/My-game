@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">Happy Tic Tac Toe</string>
+
+    <!-- Loading Screen -->
+    <string name="loading_title">Happy Tic Tac Toe</string>
+    <string name="loading_subtitle">Getting Lion &amp; Panda ready to play…</string>
+
+    <!-- Home Screen -->
+    <string name="home_tagline">Cute Animal Fun for Kids!</string>
+    <string name="home_play_button">PLAY NOW</string>
+    <string name="home_hero_desc">Cute Lion and Panda playing under a pastel rainbow</string>
+    <string name="home_lion_score_label">Lion</string>
+    <string name="home_panda_score_label">Panda</string>
+    <string name="home_draws_score_label">Draws</string>
+
+    <!-- Audio Controls -->
+    <string name="cd_sound_on">Sound effects on, tap to mute</string>
+    <string name="cd_sound_off">Sound effects off, tap to enable</string>
+    <string name="cd_music_on">Background music on, tap to mute</string>
+    <string name="cd_music_off">Background music off, tap to enable</string>
+    <string name="cd_back_button">Go back</string>
+    <string name="cd_home_button">Return to home screen</string>
+
+    <!-- Player Setup Screen -->
+    <string name="setup_title">Let\'s Set Up!</string>
+    <string name="setup_mode_section">Choose How to Play</string>
+    <string name="mode_two_player">2 Players</string>
+    <string name="mode_two_player_sub">Play together on one phone</string>
+    <string name="mode_vs_computer">Play Computer</string>
+    <string name="mode_vs_computer_sub">Challenge the smart animal buddy</string>
+
+    <string name="setup_character_section">Pick Your Animal Friend</string>
+    <string name="character_lion">Cute Lion</string>
+    <string name="character_panda">Cute Panda</string>
+    <string name="character_player_one">Player 1</string>
+    <string name="character_player_two">Player 2</string>
+    <string name="character_you">You</string>
+    <string name="character_computer">Bot</string>
+    <string name="setup_first_turn_section">Who Goes First?</string>
+
+    <string name="setup_difficulty_section">Computer Difficulty</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_easy_desc">Friendly &amp; playful</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_medium_desc">Clever &amp; fun</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="difficulty_hard_desc">Super smart!</string>
+    <string name="setup_start_game">START GAME</string>
+
+    <!-- Game Screen -->
+    <string name="turn_lion">Lion\'s Turn!</string>
+    <string name="turn_panda">Panda\'s Turn!</string>
+    <string name="turn_computer_thinking">Thinking…</string>
+    <string name="status_lion_wins">Lion Wins!</string>
+    <string name="status_panda_wins">Panda Wins!</string>
+    <string name="status_draw">It\'s a Friendly Tie!</string>
+
+    <string name="action_new_game">New Game</string>
+    <string name="action_reset_score">Reset Score</string>
+    <string name="action_change_mode">Switch Mode</string>
+    <string name="action_play_again">Play Again!</string>
+    <string name="action_back_home">Home</string>
+
+    <!-- Celebration Overlay -->
+    <string name="celebration_win_subtitle">Hooray! What an awesome game!</string>
+    <string name="celebration_draw_subtitle">Both Lion &amp; Panda played great!</string>
+    <string name="celebration_computer_win_subtitle">Nice try! Ready for a rematch?</string>
+
+    <!-- Reset Confirmation -->
+    <string name="reset_dialog_title">Reset All Scores?</string>
+    <string name="reset_dialog_message">This will set Lion, Panda, and Draw scores back to 0.</string>
+    <string name="reset_dialog_confirm">Reset</string>
+    <string name="reset_dialog_cancel">Keep Scores</string>
+
+    <!-- Cell Accessibility -->
+    <string name="cd_cell_empty">Empty tile %1$d, tap to place piece</string>
+    <string name="cd_cell_lion">Tile %1$d with Cute Lion</string>
+    <string name="cd_cell_panda">Tile %1$d with Cute Panda</string>
+    <string name="cd_cell_x">Tile %1$d with Cross X</string>
+    <string name="cd_cell_o">Tile %1$d with Zero O</string>
+    <string name="cd_lion_avatar">Cute Lion character</string>
+    <string name="cd_panda_avatar">Cute Panda character</string>
+    <string name="cd_classic_x">Cross X symbol</string>
+    <string name="cd_classic_o">Zero O symbol</string>
+
+    <!-- Style Selection Boxes on Home -->
+    <string name="home_choose_style_title">Choose Game Style</string>
+    <string name="style_animals_title">Lion &amp; Panda</string>
+    <string name="style_animals_sub">Cute Animals</string>
+    <string name="style_classic_title">Cross &amp; Zero</string>
+    <string name="style_classic_sub">Classic X &amp; O</string>
+
+    <!-- Classic X & O Labels -->
+    <string name="classic_x_label">X</string>
+    <string name="classic_o_label">O</string>
+    <string name="character_classic_x">Cross X</string>
+    <string name="character_classic_o">Zero O</string>
+    <string name="setup_symbol_section">Pick Your Symbol</string>
+    <string name="turn_x">X\'s Turn!</string>
+    <string name="turn_o">O\'s Turn!</string>
+    <string name="status_x_wins">X Wins!</string>
+    <string name="status_o_wins">O Wins!</string>
+    <string name="celebration_draw_xo_subtitle">Both X &amp; O played great!</string>
+    <string name="reset_dialog_xo_message">This will set X, O, and Draw scores back to 0.</string>
+    <string name="home_classic_hero_desc">Smiling colorful 3D X and O playing under a pastel rainbow</string>
+    <string name="style_selected_badge">Selected</string>
+</resources>
